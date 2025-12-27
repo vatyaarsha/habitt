@@ -1,3 +1,4 @@
+import 'data.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 void show(String s)=>Fluttertoast.showToast(
@@ -50,10 +51,11 @@ Container list(String? v, List<DropdownMenuItem<String>> d, ValueChanged c)=>Con
 );
 const page=['Home','Add habit','Log out','Notifications','User data','Weekly Report','Register','Log in'];
 const icon=[Icons.home,Icons.add,Icons.logout,Icons.notifications,Icons.person,Icons.view_week,Icons.dynamic_form,Icons.login];
-Scaffold template(BuildContext c, int t, Widget w)=>Scaffold(
+Scaffold template(BuildContext c, int t, Widget w, {Widget? lead, Store? s})=>Scaffold(
   appBar: AppBar(
     centerTitle: true,
-    title: text(page[t],size:24)
+    title: text(s==null?page[t]:'Welcome ${s.getString("name")}', size:24),
+    leading: lead
   ),
   drawer: t>5?null:Drawer(
     child: ListView(

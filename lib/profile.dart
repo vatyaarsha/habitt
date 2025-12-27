@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'data.dart';
+import 'login.dart';
 import 'theme.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart';
@@ -98,6 +99,9 @@ class ProfileState extends State<Profile>{
           ),
         ],
       ),
+    ), lead:b?null:IconButton(
+      icon: Icon(Icons.login),
+      onPressed: ()=>Navigator.pushReplacement(c, MaterialPageRoute(builder: (_)=>Login()))
     ));
   }
 }
